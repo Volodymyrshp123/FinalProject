@@ -535,16 +535,23 @@ textarea {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: end;
   gap: 6px;
   min-width: 24px;
+}
+
+.chart-bar-track {
+  display: flex;
+  align-items: end;
+  height: 112px;
+  width: 100%;
+  padding-top: 6px;
 }
 
 .chart-bar-fill {
   width: 100%;
   border-radius: 14px 14px 5px 5px;
   background: linear-gradient(180deg, var(--chart-b) 0%, var(--chart-a) 100%);
-  min-height: 18px;
+  min-height: 10px;
 }
 
 .chart-bar.alt .chart-bar-fill {
@@ -556,6 +563,11 @@ textarea {
   text-align: center;
   font-size: 0.77rem;
   color: var(--text-soft);
+}
+
+.chart-value {
+  font-weight: 700;
+  color: var(--text);
 }
 
 .achievements {
@@ -747,6 +759,10 @@ textarea {
   .history-chart {
     min-height: 148px;
     overflow-x: auto;
+  }
+
+  .chart-bar-track {
+    height: 86px;
   }
 
   .text-display {
