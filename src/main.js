@@ -21,6 +21,8 @@ const state = AppState.getInstance({
 });
 
 const storageService = StorageService.getInstance();
+await storageService.initialize();
+
 const typingEngine = new TypingEngine({
   state,
   storageService,
