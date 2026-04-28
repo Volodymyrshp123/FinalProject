@@ -25,7 +25,9 @@ export class HistoryChart extends BaseComponent {
                     (bar) => `
                       <div class="chart-bar ${bar.accent === "alt" ? "alt" : ""}">
                         <div class="chart-value">${bar.value}</div>
-                        <div class="chart-bar-fill" style="height:${bar.height}%"></div>
+                        <div class="chart-bar-track">
+                          <div class="chart-bar-fill" style="height:${bar.height}%"></div>
+                        </div>
                         <div class="chart-label">#${bar.label}</div>
                       </div>
                     `

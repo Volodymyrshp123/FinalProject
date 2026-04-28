@@ -110,7 +110,11 @@ export class TypingEngine {
     const nextCharacter = typing.text[value.length] || "";
     const activeKey = this.keyboardLayout.findMatchingKey(nextCharacter);
     const statusMessage = this.progressService.buildStatusMessage(stats);
-    const finished = value.length >= typing.text.length;
+    const finished = Array.from(value).length >= Array.from(typing.text).length;
+
+    if (finished) {
+      this.timerService.stop();
+    }
 
     this.state.setState({
       typing: {
@@ -125,7 +129,9 @@ export class TypingEngine {
     });
 
     if (finished) {
-      this.finishSession(stats);
+      const finalStats = this.statsService.calculate(typing.text, value, this.timerService.elapsedSeconds || elapsedSeconds);
+      this.state.patch("stats", finalStats);
+      this.finishSession(finalStats);
     }
   }
 
